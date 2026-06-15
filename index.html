@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebQuest | Divulgando Ciencia en Redes Sociales</title>
+  <meta name="description" content="WebQuest para 2° medio: campaña digital de divulgación científica sobre fecundación, implantación, desarrollo embrionario, nutrición prenatal, lactancia y salud sexual." />
+  <style>
+    :root {
+      --bg: #090b18;
+      --bg-2: #12162d;
+      --card: rgba(255, 255, 255, 0.08);
+      --card-strong: rgba(255, 255, 255, 0.14);
+      --text: #f6f7ff;
+      --muted: #b9c0df;
+      --line: rgba(255, 255, 255, 0.16);
+      --cyan: #72f6ff;
+      --violet: #a77cff;
+      --pink: #ff6bd6;
+      --green: #7dffb2;
+      --yellow: #ffe680;
+      --danger: #ff8c8c;
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius: 26px;
+      --radius-sm: 16px;
+      --max: 1160px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(114, 246, 255, .18), transparent 34rem),
+        radial-gradient(circle at 80% 10%, rgba(255, 107, 214, .16), transparent 32rem),
+        radial-gradient(circle at 50% 70%, rgba(167, 124, 255, .12), transparent 28rem),
+        linear-gradient(140deg, var(--bg), var(--bg-2));
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      overflow: hidden;
+    }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .08;
+      background-image:
+        linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(to bottom, black, transparent 80%);
+      z-index: 0;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(9, 11, 24, .72);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--cyan), var(--violet), var(--pink));
+      color: #08101f;
+      box-shadow: 0 0 28px rgba(114,246,255,.35);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      font-size: .92rem;
+    }
+
+    .nav-links a {
+      padding: 9px 12px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      border-color: var(--line);
+      color: var(--text);
+      background: rgba(255,255,255,.06);
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    section {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 74px 18px 18px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: 28px;
+      align-items: center;
+      min-height: 78vh;
+      padding-top: 54px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--green);
+      border: 1px solid rgba(125,255,178,.32);
+      background: rgba(125,255,178,.07);
+      padding: 9px 13px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: .92rem;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 1.04;
+      letter-spacing: -.045em;
+    }
+
+    h1 {
+      margin-top: 20px;
+      font-size: clamp(2.55rem, 7vw, 5.7rem);
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      margin-bottom: 16px;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+      letter-spacing: -.02em;
+    }
+
+    p {
+      color: var(--muted);
+      line-height: 1.7;
+      margin: 0 0 14px;
+      font-size: 1.03rem;
+    }
+
+    .lead {
+      font-size: 1.22rem;
+      max-width: 740px;
+      margin-top: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .button {
+      border: 0;
+      cursor: pointer;
+      font-weight: 800;
+      border-radius: 999px;
+      padding: 13px 18px;
+      transition: transform .18s ease, background .18s ease, border .18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: .98rem;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button.primary {
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      color: #07101e;
+      box-shadow: 0 16px 42px rgba(114,246,255,.25);
+    }
+
+    .button.secondary {
+      background: rgba(255,255,255,.08);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .hero-card {
+      position: relative;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.06));
+      border-radius: 38px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      transform: rotate(1.5deg);
+    }
+
+    .phone {
+      border-radius: 34px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.04)),
+        #0d1022;
+      border: 1px solid rgba(255,255,255,.22);
+      padding: 18px;
+      overflow: hidden;
+    }
+
+    .phone-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .story-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .story {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--cyan), var(--pink));
+    }
+
+    .story span {
+      display: grid;
+      place-items: center;
+      height: 100%;
+      border-radius: 50%;
+      background: #11152b;
+      font-size: 1.3rem;
+    }
+
+    .post {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 16px;
+      background: rgba(255,255,255,.06);
+    }
+
+    .post-media {
+      height: 190px;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(114,246,255,.65), transparent 24%),
+        radial-gradient(circle at 72% 32%, rgba(255,107,214,.55), transparent 22%),
+        radial-gradient(circle at 50% 80%, rgba(125,255,178,.45), transparent 26%),
+        linear-gradient(135deg, rgba(167,124,255,.45), rgba(9,11,24,.2));
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 5rem;
+      margin-bottom: 14px;
+    }
+
+    .likes {
+      display: flex;
+      gap: 10px;
+      color: var(--text);
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .caption {
+      color: var(--muted);
+      font-size: .97rem;
+      line-height: 1.55;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .stat {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(255,255,255,.06);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.65rem;
+      margin-bottom: 4px;
+      color: var(--cyan);
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .tag {
+      width: max-content;
+      color: var(--cyan);
+      border: 1px solid rgba(114,246,255,.25);
+      background: rgba(114,246,255,.07);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-weight: 800;
+      font-size: .86rem;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .grid.two {
+      grid-template-columns: repeat(2, minmax(0,1fr));
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, minmax(0,1fr));
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.14);
+    }
+
+    .card.highlight {
+      background:
+        linear-gradient(135deg, rgba(114,246,255,.12), rgba(255,107,214,.09)),
+        var(--card);
+    }
+
+    .icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,.08);
+      border: 1px solid var(--line);
+      font-size: 1.55rem;
+      margin-bottom: 14px;
+    }
+
+    .list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: var(--muted);
+    }
+
+    .list li {
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      gap: 8px;
+      align-items: start;
+      line-height: 1.55;
+    }
+
+    .list li::before {
+      content: "✦";
+      color: var(--green);
+      font-weight: 900;
+      transform: translateY(1px);
+    }
+
+    .topics {
+      counter-reset: topic;
+    }
+
+    .topic-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 150px;
+    }
+
+    .topic-card::before {
+      counter-increment: topic;
+      content: "0" counter(topic);
+      position: absolute;
+      right: 18px;
+      top: 12px;
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: rgba(255,255,255,.06);
+      letter-spacing: -.07em;
+    }
+
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 210px;
+    }
+
+    .product-card small {
+      color: var(--green);
+      font-weight: 800;
+      margin-top: auto;
+      padding-top: 18px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 18px;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 28px;
+      top: 4px;
+      bottom: 4px;
+      width: 2px;
+      background: linear-gradient(var(--cyan), var(--pink));
+      opacity: .55;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 16px;
+      position: relative;
+    }
+
+    .step-number {
+      width: 58px;
+      height: 58px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      color: #07101e;
+      background: linear-gradient(135deg, var(--cyan), var(--pink));
+      font-weight: 900;
+      box-shadow: 0 0 26px rgba(114,246,255,.25);
+      z-index: 1;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .tab-button {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.07);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .tab-button.active {
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      color: #08101f;
+      border-color: transparent;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .rubric {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.05);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 15px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      vertical-align: top;
+      line-height: 1.45;
+    }
+
+    th {
+      color: var(--text);
+      background: rgba(255,255,255,.07);
+      font-size: .92rem;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .score {
+      display: inline-flex;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(125,255,178,.1);
+      border: 1px solid rgba(125,255,178,.25);
+      color: var(--green);
+      font-weight: 900;
+      margin-top: 12px;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 10px;
+    }
+
+    .check-item {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      align-items: start;
+      gap: 10px;
+      color: var(--muted);
+      line-height: 1.45;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.04);
+    }
+
+    .check-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: #72f6ff;
+      margin-top: 2px;
+    }
+
+    .defense-grid {
+      columns: 2;
+      column-gap: 18px;
+    }
+
+    .question {
+      break-inside: avoid;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.05);
+      margin-bottom: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .footer {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 54px 18px 80px;
+      color: var(--muted);
+    }
+
+    .footer-card {
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      padding: 26px;
+      background:
+        linear-gradient(135deg, rgba(114,246,255,.1), rgba(255,107,214,.08)),
+        rgba(255,255,255,.05);
+    }
+
+    .print-note {
+      display: none;
+    }
+
+    @media (max-width: 880px) {
+      .hero,
+      .grid.two,
+      .grid.three {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-card {
+        transform: none;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+      }
+
+      .defense-grid {
+        columns: 1;
+      }
+
+      section {
+        padding-top: 58px;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+        color: #111;
+      }
+
+      header, .hero-actions, .noise, .tabs, .button {
+        display: none !important;
+      }
+
+      section {
+        padding: 20px 0;
+      }
+
+      .hero, .grid.two, .grid.three {
+        display: block;
+      }
+
+      .card, .hero-card, .rubric, .footer-card, .check-item, .question {
+        border: 1px solid #ddd;
+        background: white;
+        color: #111;
+        box-shadow: none;
+        margin-bottom: 12px;
+      }
+
+      p, li, td, .question, .check-item, .caption, .stat span {
+        color: #333;
+      }
+
+      th {
+        color: #111;
+        background: #f3f3f3;
+      }
+
+      h1, h2, h3 {
+        color: #111;
+      }
+
+      .tab-panel {
+        display: block !important;
+      }
+
+      .print-note {
+        display: block;
+        color: #333;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <div class="noise"></div>
+
+    <header>
+      <nav class="nav" aria-label="Navegación principal">
+        <a class="brand" href="#inicio" aria-label="Volver al inicio">
+          <span class="brand-icon">🧬</span>
+          <span>WebQuest Ciencia en Redes</span>
+        </a>
+        <div class="nav-links">
+          <a href="#mision">Misión</a>
+          <a href="#tematicas">Temáticas</a>
+          <a href="#productos">Productos</a>
+          <a href="#proceso">Proceso</a>
+          <a href="#ia">IA</a>
+          <a href="#evaluacion">Evaluación</a>
+          <a href="#defensa">Defensa</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio">
+        <div>
+          <span class="eyebrow">2° medio · 2 clases de 90 minutos · Campaña digital</span>
+          <h1>Divulgando ciencia en redes sociales</h1>
+          <p class="lead">
+            Una WebQuest para transformar información científica confiable sobre fecundación,
+            implantación, desarrollo embrionario, nutrición prenatal, lactancia y salud sexual
+            en publicaciones claras, atractivas y responsables para adolescentes y jóvenes.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#proceso">Comenzar misión</a>
+            <a class="button secondary" href="#evaluacion">Ver rúbrica</a>
+            <button class="button secondary" type="button" onclick="window.print()">Imprimir / guardar PDF</button>
+          </div>
+
+          <div class="stats" aria-label="Resumen de la actividad">
+            <div class="stat"><strong>7</strong><span>temáticas obligatorias</span></div>
+            <div class="stat"><strong>6</strong><span>formatos de publicación</span></div>
+            <div class="stat"><strong>39</strong><span>puntos de evaluación</span></div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Vista tipo red social">
+          <div class="phone">
+            <div class="phone-top">
+              <strong>@ciencia_en_red</strong>
+              <span>● ● ●</span>
+            </div>
+            <div class="story-row" aria-hidden="true">
+              <div class="story"><span>🧫</span></div>
+              <div class="story"><span>👶</span></div>
+              <div class="story"><span>🥗</span></div>
+              <div class="story"><span>🤱</span></div>
+            </div>
+            <article class="post">
+              <div class="post-media" aria-hidden="true">🔬</div>
+              <div class="likes">♡ 💬 ↗</div>
+              <div class="caption">
+                <strong>Pregunta guía:</strong> ¿Cómo podemos utilizar las redes sociales para comunicar información científica confiable sobre el desarrollo humano, la nutrición prenatal, la lactancia y la salud sexual?
+              </div>
+            </article>
+          </div>
+        </aside>
+      </section>
+
+      <section id="mision">
+        <div class="section-head">
+          <span class="tag">01 · Misión</span>
+          <h2>Crear una campaña digital con sentido científico</h2>
+          <p>
+            Las redes sociales son una de las principales fuentes de información para adolescentes y jóvenes.
+            El desafío será combatir la desinformación mediante una campaña diseñada en Canva, organizada
+            como una cuenta o colección de publicaciones para Instagram.
+          </p>
+        </div>
+
+        <div class="grid two">
+          <article class="card highlight">
+            <div class="icon">🎯</div>
+            <h3>Objetivo de aprendizaje</h3>
+            <p>
+              Describir la fecundación, la implantación y el desarrollo del embrión, y analizar la responsabilidad
+              de los padres en la nutrición prenatal y la lactancia.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon">🧠</div>
+            <h3>Habilidades a desarrollar</h3>
+            <ul class="list">
+              <li>Investigación y selección de información confiable.</li>
+              <li>Comunicación científica y pensamiento crítico.</li>
+              <li>Creatividad, trabajo colaborativo y responsabilidad digital.</li>
+              <li>Uso transparente y crítico de herramientas digitales e Inteligencia Artificial.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="tematicas">
+        <div class="section-head">
+          <span class="tag">02 · Temáticas</span>
+          <h2>Contenidos obligatorios</h2>
+          <p>
+            Cada equipo debe abordar todas las temáticas. El tema libre debe relacionarse con salud sexual
+            y puede enfocarse en prevención, derechos, consentimiento, fertilidad, anticoncepción u otros aspectos pertinentes.
+          </p>
+        </div>
+
+        <div class="grid three topics">
+          <article class="card topic-card"><div class="icon">🧬</div><h3>Fecundación</h3><p>Explicar el encuentro de gametos y el inicio del desarrollo humano.</p></article>
+          <article class="card topic-card"><div class="icon">🌱</div><h3>Implantación</h3><p>Comunicar cómo ocurre la fijación del embrión al endometrio.</p></article>
+          <article class="card topic-card"><div class="icon">👶</div><h3>Desarrollo embrionario y fetal</h3><p>Representar cambios principales mediante una línea de tiempo clara.</p></article>
+          <article class="card topic-card"><div class="icon">🥗</div><h3>Nutrición prenatal</h3><p>Analizar cómo la alimentación y el cuidado influyen durante el embarazo.</p></article>
+          <article class="card topic-card"><div class="icon">🤱</div><h3>Lactancia</h3><p>Explicar su importancia biológica, nutricional y afectiva.</p></article>
+          <article class="card topic-card"><div class="icon">🤝</div><h3>Responsabilidad parental</h3><p>Relacionar decisiones, apoyo, cuidado y corresponsabilidad.</p></article>
+          <article class="card topic-card"><div class="icon">🛡️</div><h3>Tema libre de salud sexual</h3><p>Métodos anticonceptivos, ITS, consentimiento, derechos, mitos o prevención.</p></article>
+        </div>
+      </section>
+
+      <section id="productos">
+        <div class="section-head">
+          <span class="tag">03 · Productos</span>
+          <h2>Formatos de la campaña</h2>
+          <p>
+            La campaña debe utilizar dimensiones apropiadas para Instagram: post, carrusel o reel.
+            Cada temática debe aparecer en al menos una publicación y debe existir al menos un producto de cada tipo.
+          </p>
+        </div>
+
+        <div class="grid three">
+          <article class="card product-card"><div class="icon">📲</div><h3>Carrusel</h3><p>Secuencia de láminas que explica una idea paso a paso.</p><small>Ideal para: fecundación o implantación</small></article>
+          <article class="card product-card"><div class="icon">🧾</div><h3>Infografía</h3><p>Síntesis visual con datos, conceptos y relaciones principales.</p><small>Ideal para: nutrición prenatal</small></article>
+          <article class="card product-card"><div class="icon">🎬</div><h3>Reel</h3><p>Video breve de máximo 60 segundos con mensaje claro y atractivo.</p><small>Ideal para: mitos o prevención</small></article>
+          <article class="card product-card"><div class="icon">💡</div><h3>Publicación informativa</h3><p>Post directo, breve y útil para la comunidad escolar.</p><small>Ideal para: lactancia o responsabilidad</small></article>
+          <article class="card product-card"><div class="icon">✅</div><h3>Mitos y realidades</h3><p>Contrasta ideas incorrectas con evidencia científica.</p><small>Ideal para: salud sexual</small></article>
+          <article class="card product-card"><div class="icon">⏳</div><h3>Línea de tiempo</h3><p>Ordena procesos y etapas de manera cronológica.</p><small>Ideal para: desarrollo embrionario y fetal</small></article>
+        </div>
+      </section>
+
+      <section id="proceso">
+        <div class="section-head">
+          <span class="tag">04 · Proceso</span>
+          <h2>Ruta de trabajo por clases</h2>
+          <p>
+            Organicen tareas, roles y tiempos. El foco no es solo diseñar bonito: deben investigar,
+            seleccionar información confiable, comunicar con claridad y defender sus decisiones.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <div class="step">
+            <div class="step-number">1</div>
+            <article class="card">
+              <h3>Clase 1 · Investigación y planificación</h3>
+              <ul class="list">
+                <li>Formen equipos de 3 a 4 estudiantes y distribuyan roles.</li>
+                <li>Investiguen cada temática utilizando fuentes confiables.</li>
+                <li>Seleccionen información clave y registren las fuentes.</li>
+                <li>Planifiquen qué formato usarán para cada temática.</li>
+                <li>Realicen bocetos iniciales en Canva.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="step">
+            <div class="step-number">2</div>
+            <article class="card">
+              <h3>Clase 2 · Producción, entrega y defensa</h3>
+              <ul class="list">
+                <li>Produzcan las publicaciones finales en Canva.</li>
+                <li>Revisen claridad, precisión científica y coherencia visual.</li>
+                <li>Incluyan referencias en formato APA 7.</li>
+                <li>Agreguen el registro de uso de IA, si corresponde.</li>
+                <li>Presenten la campaña y defiendan sus decisiones.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <div class="grid two" style="margin-top:16px;">
+          <article class="card">
+            <div class="icon">👥</div>
+            <h3>Roles sugeridos</h3>
+            <ul class="list">
+              <li>Investigador/a científico/a: busca y selecciona información confiable.</li>
+              <li>Diseñador/a: organiza visualmente las publicaciones en Canva.</li>
+              <li>Redactor/a: adapta la información al lenguaje de redes sociales.</li>
+              <li>Editor/a audiovisual: apoya la creación del reel.</li>
+              <li>Coordinador/a: organiza tiempos, tareas y entrega final.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="icon">🧩</div>
+            <h3>Lista de verificación</h3>
+            <div class="checklist">
+              <label class="check-item"><input type="checkbox">Todas las temáticas obligatorias están presentes.</label>
+              <label class="check-item"><input type="checkbox">Existe al menos un producto de cada formato solicitado.</label>
+              <label class="check-item"><input type="checkbox">La campaña está diseñada en Canva.</label>
+              <label class="check-item"><input type="checkbox">La información es clara, precisa y científicamente correcta.</label>
+              <label class="check-item"><input type="checkbox">Incluye fuentes confiables y referencias APA 7.</label>
+              <label class="check-item"><input type="checkbox">Si se usó IA, se incorporó el registro correspondiente.</label>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="ia">
+        <div class="section-head">
+          <span class="tag">05 · IA y referencias</span>
+          <h2>Uso responsable de Inteligencia Artificial</h2>
+          <p>
+            La IA está permitida, pero no reemplaza la investigación, el análisis ni la toma de decisiones del equipo.
+            Todo uso debe ser transparente, crítico y documentado.
+          </p>
+        </div>
+
+        <div class="grid two">
+          <article class="card highlight">
+            <div class="icon">🤖</div>
+            <h3>Registro obligatorio de IA</h3>
+            <ul class="list">
+              <li>Nombre de la herramienta utilizada.</li>
+              <li>Modelo utilizado, si corresponde.</li>
+              <li>Prompt o instrucción entregada.</li>
+              <li>Captura de pantalla de la interacción.</li>
+              <li>Respuesta entregada por la IA.</li>
+              <li>Qué usaron, qué modificaron, qué descartaron y por qué.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="icon">📚</div>
+            <h3>Fuentes sugeridas</h3>
+            <ul class="list">
+              <li>Organización Mundial de la Salud.</li>
+              <li>UNICEF.</li>
+              <li>Ministerio de Salud.</li>
+              <li>Universidades y hospitales.</li>
+              <li>Artículos científicos y sitios de divulgación confiables.</li>
+              <li>Material entregado por el docente.</li>
+            </ul>
+          </article>
+        </div>
+
+        <article class="card" style="margin-top:16px;">
+          <h3>Ejemplos de referencia APA 7 para IA</h3>
+          <p><strong>OpenAI.</strong> (2026). <em>ChatGPT (versión GPT-5.5) [Modelo de lenguaje]</em>. https://chatgpt.com</p>
+          <p><strong>Google.</strong> (2026). <em>Gemini [Modelo de inteligencia artificial]</em>. https://gemini.google.com</p>
+        </article>
+      </section>
+
+      <section id="evaluacion">
+        <div class="section-head">
+          <span class="tag">06 · Evaluación</span>
+          <h2>Rúbrica de evaluación</h2>
+          <p>
+            La evaluación considera contenidos, habilidades, actitudes y responsabilidad digital.
+            Puntaje total: <strong>39 puntos</strong>.
+          </p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Dimensiones de evaluación">
+          <button class="tab-button active" type="button" data-tab="contenidos">Contenidos · 12 pts</button>
+          <button class="tab-button" type="button" data-tab="habilidades">Habilidades · 15 pts</button>
+          <button class="tab-button" type="button" data-tab="actitudes">Actitudes · 12 pts</button>
+        </div>
+
+        <div class="print-note">
+          <p>Para impresión, se muestran todas las dimensiones de evaluación.</p>
+        </div>
+
+        <div id="contenidos" class="tab-panel active">
+          <div class="rubric">
+            <table>
+              <thead>
+                <tr>
+                  <th>Criterio</th><th>0</th><th>1</th><th>2</th><th>3</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Cobertura de temáticas obligatorias</td><td>No presenta evidencia</td><td>Presenta menos de la mitad de las temáticas</td><td>Presenta la mayoría de las temáticas</td><td>Aborda todas las temáticas requeridas</td></tr>
+                <tr><td>Rigurosidad científica</td><td>Presenta errores importantes</td><td>Presenta varios errores conceptuales</td><td>Presenta información mayoritariamente correcta</td><td>Presenta información correcta, precisa y fundamentada</td></tr>
+                <tr><td>Uso de fuentes confiables</td><td>No utiliza fuentes</td><td>Utiliza fuentes poco confiables</td><td>Utiliza algunas fuentes confiables</td><td>Utiliza diversas fuentes confiables y pertinentes</td></tr>
+                <tr><td>Profundidad de la información</td><td>Información insuficiente</td><td>Desarrollo limitado</td><td>Desarrollo adecuado</td><td>Desarrollo completo, pertinente y bien fundamentado</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <span class="score">Dimensión 1: 12 puntos</span>
+        </div>
+
+        <div id="habilidades" class="tab-panel">
+          <div class="rubric">
+            <table>
+              <thead>
+                <tr>
+                  <th>Criterio</th><th>0</th><th>1</th><th>2</th><th>3</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Comunicación científica</td><td>No comunica adecuadamente</td><td>Comunicación poco clara</td><td>Comunicación comprensible</td><td>Comunicación clara, atractiva y efectiva</td></tr>
+                <tr><td>Calidad de los productos digitales</td><td>No presenta productos</td><td>Productos incompletos</td><td>Productos adecuados</td><td>Productos completos, creativos y atractivos</td></tr>
+                <tr><td>Adaptación al formato seleccionado</td><td>No utiliza bien los formatos</td><td>Uso limitado</td><td>Uso adecuado</td><td>Aprovecha eficazmente cada formato</td></tr>
+                <tr><td>Argumentación durante la defensa</td><td>No logra responder</td><td>Respuestas poco fundamentadas</td><td>Responde adecuadamente</td><td>Justifica y argumenta con claridad</td></tr>
+                <tr><td>Pensamiento crítico</td><td>Repite información sin análisis</td><td>Análisis limitado</td><td>Analiza parte de la información</td><td>Evalúa, analiza y justifica críticamente</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <span class="score">Dimensión 2: 15 puntos</span>
+        </div>
+
+        <div id="actitudes" class="tab-panel">
+          <div class="rubric">
+            <table>
+              <thead>
+                <tr>
+                  <th>Criterio</th><th>0</th><th>1</th><th>2</th><th>3</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Trabajo colaborativo</td><td>No participa</td><td>Participación limitada</td><td>Participa adecuadamente</td><td>Participa activamente y contribuye al equipo</td></tr>
+                <tr><td>Responsabilidad y cumplimiento</td><td>No entrega</td><td>Entrega incompleta o fuera de plazo</td><td>Cumple la mayoría de los requisitos</td><td>Cumple completamente requisitos y plazos</td></tr>
+                <tr><td>Uso responsable de herramientas digitales e IA</td><td>No presenta registro o no evidencia trabajo propio</td><td>Registro incompleto o uso poco crítico</td><td>Registro adecuado y revisión de resultados</td><td>Uso crítico, ético, transparente y reflexivo</td></tr>
+                <tr><td>Referencias y documentación del proceso</td><td>No presenta referencias</td><td>Referencias incompletas</td><td>Referencias y documentación adecuadas</td><td>Referencias completas en APA 7 y documentación detallada</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <span class="score">Dimensión 3: 12 puntos</span>
+        </div>
+      </section>
+
+      <section id="defensa">
+        <div class="section-head">
+          <span class="tag">07 · Defensa</span>
+          <h2>Preguntas orientadoras</h2>
+          <p>
+            Usen estas preguntas para preparar la presentación y justificar sus decisiones de contenido,
+            diseño, fuentes y uso de herramientas digitales.
+          </p>
+        </div>
+
+        <div class="defense-grid">
+          <div class="question">¿Por qué eligieron ese formato para comunicar esa temática?</div>
+          <div class="question">¿Qué información decidieron simplificar y por qué?</div>
+          <div class="question">¿Cómo verificaron que la información era correcta?</div>
+          <div class="question">¿Qué fuentes consideraron más confiables?</div>
+          <div class="question">¿Qué aprendieron durante el desarrollo del proyecto?</div>
+          <div class="question">¿Qué errores o dificultades encontraron durante la investigación?</div>
+          <div class="question">¿Qué información entregada por la IA decidieron no utilizar y por qué?</div>
+          <div class="question">¿Qué limitaciones identificaron en las respuestas generadas por la IA?</div>
+          <div class="question">¿Qué riesgos podría tener difundir información incorrecta sobre estos temas?</div>
+          <div class="question">¿Qué aspecto de su campaña consideran más importante para la comunidad?</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-card">
+        <h3>Entrega final</h3>
+        <p>
+          Cada equipo deberá entregar el enlace de Canva con la campaña digital, las referencias en APA 7
+          y el registro de uso de Inteligencia Artificial, si corresponde.
+        </p>
+        <p>
+          <strong>Recordatorio:</strong> el objetivo no es viralizar información, sino comunicar ciencia
+          de manera responsable, comprensible y útil para la comunidad escolar.
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll(".tab-button");
+    const panels = document.querySelectorAll(".tab-panel");
+
+    buttons.forEach(button => {
+      button.addEventListener("click", () => {
+        const target = button.dataset.tab;
+
+        buttons.forEach(btn => btn.classList.remove("active"));
+        panels.forEach(panel => panel.classList.remove("active"));
+
+        button.classList.add("active");
+        document.getElementById(target).classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
